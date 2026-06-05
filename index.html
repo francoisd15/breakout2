@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Breakout 2: The Return of the Brick-Killer</title>
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="topBar" class="glass">
+            <div class="stat-box">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="scoreValue">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Level</span>
+                <span class="stat-value" id="levelValue">1</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Lives</span>
+                <div id="lives">
+                    <div class="life" id="life1"></div>
+                    <div class="life" id="life2"></div>
+                    <div class="life" id="life3"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="overlay">
+            <div class="modal glass">
+                <div class="modal-title">BREAKOUT 2</div>
+                <div class="modal-subtitle">The Return of the Brick-Killer</div>
+                <button class="btn" id="startBtn">Start Game</button>
+            </div>
+        </div>
+
+        <div id="controlsHint" class="glass">
+            Mouse or ← → to move • ESC to pause
+        </div>
+
+        <div id="powerUpIndicator" class="glass">
+            <div class="icon" id="powerUpIcon"></div>
+            <span id="powerUpText">EXPAND PADDLE</span>
+            <span id="powerUpTimer">10s</span>
+        </div>
+
+        <div id="flashMessage"></div>
+        <div id="levelIndicator"></div>
+
+        <div id="pauseOverlay">
+            <div class="pause-text">PAUSED</div>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="js/constants.js"></script>
+        <script src="js/entities.js"></script>
+        <script src="js/physics.js"></script>
+        <script src="js/ui.js"></script>
+        <script src="js/game.js"></script>
+    </body>
+</html>
