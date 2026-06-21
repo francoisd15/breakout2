@@ -99,6 +99,7 @@ class Game {
     this.lives = 3;
     this.level = 1;
     this.ballSpeed = BALL_BASE_SPEED;
+    AudioManager.init();
 
     hideOverlay();
     showTopBar();
@@ -226,6 +227,7 @@ class Game {
   }
 
   flashPaddle() {
+    AudioManager.playHit();
     this.paddle.material.emissiveIntensity = 0.8;
     setTimeout(() => {
       this.paddle.material.emissiveIntensity = 0.2;
@@ -240,6 +242,7 @@ class Game {
         if (ball.userData.velocity.length() === 0) continue;
 
         if (ballBrickCollision(ball, brick)) {
+          AudioManager.playBreak();
           this.scene.remove(brick);
           this.bricks.splice(i, 1);
 
@@ -281,6 +284,7 @@ class Game {
   }
 
   applyPowerUp(type) {
+    AudioManager.playPowerUp();
     switch (type) {
       case "multi":
         this.multiBall();
@@ -361,6 +365,7 @@ class Game {
 
   gameOver() {
     this.state = GameState.GAME_OVER;
+    AudioManager.playGameOver();
     hideTopBar();
     hideControlsHint();
     hidePowerUpIndicator();
