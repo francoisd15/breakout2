@@ -17,6 +17,10 @@ function updateLives(lives) {
   }
 }
 
+function updateBestScore(value) {
+  document.getElementById("bestScoreValue").textContent = value;
+}
+
 function showOverlay() {
   document.getElementById("overlay").classList.add("visible");
 }
@@ -101,4 +105,47 @@ function setModalContent(html) {
   const overlay = document.getElementById("overlay");
   const modal = overlay.querySelector(".modal");
   modal.innerHTML = html;
+}
+
+/* Settings modal */
+function showSettingsModal(audioEnabled, onAudioToggle, onResetBest, onPauseResume) {
+  const overlay = document.getElementById("overlay");
+  overlay.classList.add("visible");
+  const modal = overlay.querySelector(".modal");
+  modal.innerHTML = `
+    <div class="modal-title">SETTINGS</div>
+    <div class="modal-settings">
+      <label class="setting-item">
+        <span>Audio</span>
+        <select id="audioSelect">
+          <option value="on" ${audioEnabled ? "selected" : ""}>On</option>
+          <option value="off" ${!audioEnabled ? "selected" : ""}>Off</option>
+        </select>
+      </label>
+      <label class="setting-item">
+        <span>Best Score</span>
+        <button id="resetBestBtn" class="btn">Reset</button>
+      </label>
+      <label class="setting-item">
+        <span>Game</span>
+        <button id="pauseResumeBtn" class="btn">Pause</button>
+      </label>
+    </div>
+  `;
+  // Audio toggle
+  const audioSelect = document.getElementById("audioSelect");
+  audioSelect.addEventListener("change", (e) => {
+    const enabled = e.target.value === "on";
+    onAudioToggle(enabled);
+  });
+  // Reset best score
+  document.getElementById("resetBestBtn").addEventListener("click", onResetBest);
+  // Pause/resume
+  const pauseResumeBtn = document.getElementById("pauseResumeBtn");
+  pauseResumeBtn.addEventListener("click", onPauseResume);
+}
+
+function hideSettingsModal() {
+  const overlay = document.getElementById("overlay");
+  overlay.classList.remove("visible");
 }
